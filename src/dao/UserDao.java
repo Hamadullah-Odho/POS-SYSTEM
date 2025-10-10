@@ -1,6 +1,6 @@
 package dao;
 
-import PosSystem.model.User;
+import model.User;
 import java.util.List;
 
 public interface UserDao {

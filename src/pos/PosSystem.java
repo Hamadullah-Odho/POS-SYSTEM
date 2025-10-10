@@ -1,12 +1,10 @@
 package pos;
 
 import com.formdev.flatlaf.FlatDarkLaf;
-import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
 import java.awt.Insets;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
-import view.AdminView;
 import view.LoginView;
 
 public class PosSystem {
@@ -22,6 +20,7 @@ public class PosSystem {
         UIManager.put("TextComponent.arc", 15);
         UIManager.put("TextField.selectionBackground", new Color(153,51,255));
         UIManager.put("TextField.margin", new Insets(0,15,0,15));
+        UIManager.put("PasswordField.margin", new Insets(0,15,0,15));
         
         UIManager.put("Button.background", Color.WHITE);
         UIManager.put("Button.foreground", Color.BLACK);

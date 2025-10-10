@@ -1,6 +1,6 @@
 package controller;
 
-import PosSystem.model.User;
+import model.User;
 import dao.UserDao;
 import daoimpl.UserDaoImpl;
 import session.CurrentSession;
@@ -27,5 +27,6 @@ public class LoginController {
     public void logout(){
         CurrentSession.setCurrentUser(null);
     }
+    
     
 }

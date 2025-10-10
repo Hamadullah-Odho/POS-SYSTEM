@@ -4,12 +4,9 @@
  */
 package view;
 
-import PosSystem.model.User;
+import model.User;
 import controller.LoginController;
-import java.awt.Color;
-import java.awt.Insets;
 import javax.swing.JOptionPane;
-import javax.swing.UIManager;
 import session.CurrentSession;
 
 /**
@@ -87,6 +84,11 @@ public class LoginView extends javax.swing.JFrame {
 
         usernameField.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
         usernameField.setForeground(new java.awt.Color(51, 51, 51));
+        usernameField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                usernameFieldKeyTyped(evt);
+            }
+        });
         jPanel2.add(usernameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 190, 390, 40));
 
         jLabel3.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
@@ -99,6 +101,11 @@ public class LoginView extends javax.swing.JFrame {
         passwordField.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 passwordFieldActionPerformed(evt);
+            }
+        });
+        passwordField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                passwordFieldKeyTyped(evt);
             }
         });
         jPanel2.add(passwordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 280, 390, 40));
@@ -152,13 +159,24 @@ public class LoginView extends javax.swing.JFrame {
                 this.setVisible(false);
             }
             else{
-                return;
+                new StaffView().setVisible(true);
+                this.setVisible(false);
             }
         }
         else{
             JOptionPane.showMessageDialog(null, "Enter Correct Crenditials");
         }
     }//GEN-LAST:event_signInBtnActionPerformed
+
+    private void usernameFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_usernameFieldKeyTyped
+        char c = evt.getKeyChar();
+        if(c == ' '){evt.consume();}
+    }//GEN-LAST:event_usernameFieldKeyTyped
+
+    private void passwordFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_passwordFieldKeyTyped
+        char c = evt.getKeyChar();
+        if(c == ' '){evt.consume();}
+    }//GEN-LAST:event_passwordFieldKeyTyped
 
     /**
      * @param args the command line arguments

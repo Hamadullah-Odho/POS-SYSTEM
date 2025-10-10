@@ -1,6 +1,6 @@
-package PosSystem.dao;
+package dao;
 
-import PosSystem.model.Sale;
+import model.Sale;
 import java.util.List;
 
 public interface SaleDao {

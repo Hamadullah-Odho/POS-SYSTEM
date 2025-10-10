@@ -5,7 +5,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import PosSystem.model.User;
+import model.User;
 import dao.UserDao;
 import java.util.ArrayList;
 import java.util.List;
