@@ -6,6 +6,7 @@ import java.awt.Insets;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
 import view.LoginView;
+import view.PosView;
 
 public class PosSystem {
 
@@ -19,8 +20,9 @@ public class PosSystem {
         UIManager.put("Component.arc", 15);
         UIManager.put("TextComponent.arc", 15);
         UIManager.put("TextField.selectionBackground", new Color(153,51,255));
-        UIManager.put("TextField.margin", new Insets(0,15,0,15));
-        UIManager.put("PasswordField.margin", new Insets(0,15,0,15));
+        UIManager.put("TextField.margin", new Insets(0,10,0,10));
+        UIManager.put("PasswordField.margin", new Insets(0,10,0,10));
+        UIManager.put("JLabel.margin", new Insets(0,5,0,5));
         
         UIManager.put("Button.background", Color.WHITE);
         UIManager.put("Button.foreground", Color.BLACK);
@@ -29,7 +31,7 @@ public class PosSystem {
         
         UIManager.put("Button.hoverBackground",new Color(153,51,255));
         UIManager.put("Button.PressedBackground",new Color(153,0,153));
-        new LoginView().setVisible(true);
+        new PosView().setVisible(true);
         
 
         

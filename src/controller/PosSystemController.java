@@ -2,17 +2,18 @@ package controller;
 
 import dao.ProductDao;
 import daoimpl.ProductDaoImpl;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JFrame;
 import model.Product;
 import session.CurrentSession;
 import view.AdminView;
-import view.StaffView;
 import view.PosView;
 
 public class PosSystemController {
     
     private ProductDao productDao;
+    private List<Product> products;
     private PosView posView;
     
     public PosSystemController(){}
@@ -20,6 +21,7 @@ public class PosSystemController {
     public PosSystemController(PosView posView){
         this.posView = posView;
         productDao = new ProductDaoImpl();
+        products = productDao.getProducts();
     }
     
     public void dashboard(JFrame frame){
@@ -29,8 +31,7 @@ public class PosSystemController {
             frame.setVisible(false);
         }
         else{
-            new StaffView().setVisible(true);
-            frame.setVisible(false);
+            return;
         }
     }
     
@@ -40,6 +41,17 @@ public class PosSystemController {
         posView.getAllProducts(products);
     }
     
+    public List<Product> searchProduct(String search){
+    
+        List<Product> foundProducts = new ArrayList<>();
+        for(Product p : products){
+            if(p.getBarcode().startsWith(search.toLowerCase()) || p.getName().toLowerCase().contains(search.toLowerCase())){
+                foundProducts.add(p);
+            }
+        }
+        return foundProducts;
+    }
+       
     
 }
 

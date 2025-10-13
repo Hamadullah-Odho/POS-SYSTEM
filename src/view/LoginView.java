@@ -159,7 +159,7 @@ public class LoginView extends javax.swing.JFrame {
                 this.setVisible(false);
             }
             else{
-                new StaffView().setVisible(true);
+                new PosView().setVisible(true);
                 this.setVisible(false);
             }
         }
