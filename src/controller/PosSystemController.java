@@ -57,12 +57,20 @@ public class PosSystemController {
         posView.addToBill(row);
     }
     
+    public void addProductToPosFields(Product product){
+        
+        posView.setBarcodeField(product.getBarcode());
+        posView.setProductBoxItem(product.getName());
+        posView.setSellField(String.valueOf(product.getSellPrice()));
+        posView.setTotalField(String.valueOf(product.getSellPrice()));
+        posView.setStockField(String.valueOf(product.getQuantity()));
+    }
+    
     public void clearFields(){
         
         posView.setBarcodeField("");
         posView.setName("");
         posView.setStockField("");
-        posView.setQtyField("");
         posView.setSellField("");
         posView.setTotalField("");
         posView.setTotalBillField("");

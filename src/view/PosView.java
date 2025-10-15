@@ -7,10 +7,12 @@ import java.util.List;
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
+import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
 import model.Category;
 import model.Product;
 import model.SaleItem;
+import javax.swing.SwingWorker;
 
 /**
  *
@@ -26,6 +28,39 @@ public class PosView extends javax.swing.JFrame {
         PosSystemController controller = new PosSystemController(this);
         controller.loadAllProductsToTable();
 
+    }
+    
+    private void runProductSearch() {
+    String search = searchProduct.getText().trim();
+
+        // Background thread for search
+        SwingWorker<List<Product>, Void> worker = new SwingWorker<>() {
+            @Override
+            protected List<Product> doInBackground() {
+                PosSystemController controller = new PosSystemController(PosView.this);
+                if (search.isEmpty()) {
+                    controller.loadAllProductsToTable();
+                    return null;
+                } else {
+                    return controller.searchProduct(search);
+                }
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    List<Product> result = get();
+                    if (result != null) {
+                        DefaultTableModel table = (DefaultTableModel) productTable.getModel();
+                        table.setRowCount(0);
+                        getAllProducts(result);
+                    }
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+            }
+        };
+        worker.execute();
     }
     
     public void addToBill(Object[] row){
@@ -66,12 +101,10 @@ public class PosView extends javax.swing.JFrame {
         jButton7 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         billList = new javax.swing.JTable();
-        searchField = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         productTable = new javax.swing.JTable();
         jLabel3 = new javax.swing.JLabel();
         searchProduct = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         productLabel8 = new javax.swing.JLabel();
         qtyField = new javax.swing.JTextField();
@@ -207,16 +240,7 @@ public class PosView extends javax.swing.JFrame {
             billList.getColumnModel().getColumn(3).setMaxWidth(150);
         }
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 390, 550));
-
-        searchField.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        searchField.setForeground(new java.awt.Color(51, 51, 51));
-        searchField.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                searchFieldActionPerformed(evt);
-            }
-        });
-        getContentPane().add(searchField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, 190, 30));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 390, 510));
 
         productTable.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         productTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -257,7 +281,7 @@ public class PosView extends javax.swing.JFrame {
 
         getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 160, 490, 550));
 
-        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         jLabel3.setText("Name / Barcode");
         getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 90, 150, 30));
 
@@ -274,10 +298,6 @@ public class PosView extends javax.swing.JFrame {
             }
         });
         getContentPane().add(searchProduct, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 120, 490, 30));
-
-        jLabel4.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        jLabel4.setText("Name / Barcode");
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 150, 30));
 
         jPanel3.setBackground(new java.awt.Color(102, 102, 102));
         jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pos System", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 14))); // NOI18N
@@ -471,7 +491,7 @@ public class PosView extends javax.swing.JFrame {
                 removeBtnActionPerformed(evt);
             }
         });
-        getContentPane().add(removeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 120, 100, 30));
+        getContentPane().add(removeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 680, 100, 30));
 
         setSize(new java.awt.Dimension(1280, 720));
         setLocationRelativeTo(null);
@@ -510,28 +530,23 @@ public class PosView extends javax.swing.JFrame {
         new PosSystemController().dashboard(this);
     }//GEN-LAST:event_jButton6ActionPerformed
 
-    private void searchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_searchFieldActionPerformed
-
     private void searchProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchProductActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchProductActionPerformed
 
     private void searchProductKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_searchProductKeyReleased
-        DefaultTableModel table = (DefaultTableModel) productTable.getModel();
-        PosSystemController controller = new PosSystemController(this);        
-        if(searchProduct.getText().trim().isEmpty()){
-            controller.loadAllProductsToTable();
-            return;
-        }
-
-        String search = searchProduct.getText();
-        List<Product> productList = new ArrayList<>();
-        table.setRowCount(0);        
         
-        productList  = controller.searchProduct(search);
-        getAllProducts(productList);
+     
+    if (searchTimer == null) {
+        searchTimer = new Timer(200, e -> runProductSearch()); // small delay
+        searchTimer.setRepeats(false);
+    }
+
+    if (searchTimer.isRunning())
+        searchTimer.restart();
+    else
+        searchTimer.start();
+    
     }//GEN-LAST:event_searchProductKeyReleased
 
     private void sellFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sellFieldActionPerformed
@@ -579,11 +594,6 @@ public class PosView extends javax.swing.JFrame {
         
     }//GEN-LAST:event_completebtnActionPerformed
 
-    private void removeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeBtnActionPerformed
-      int selectedRow = (int) billList.getSelectedRow();
-      new PosSystemController(this).removeProductFromBill(selectedRow);
-    }//GEN-LAST:event_removeBtnActionPerformed
-
     private void barcodeFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_barcodeFieldKeyTyped
         char c = evt.getKeyChar();
         if(!Character.isDigit(c)){evt.consume();}
@@ -610,16 +620,24 @@ public class PosView extends javax.swing.JFrame {
         int qty = (int) productTable.getValueAt(selectedRow, 2);
         double price = (double) productTable.getValueAt(selectedRow, 3);
         
-        barcodeField.setText(barcode);
-        productBox.addItem(name);
-        stockField.setText(String.valueOf(qty));
-        sellField.setText(String.valueOf(price));
-        totalField.setText(String.valueOf(price));
+        Product p = new Product();
+        
+        p.setBarcode(barcode);
+        p.setSellPrice(price);
+        p.setName(name);
+        p.setQuantity(qty);
+        
+        new PosSystemController(this).addProductToPosFields(p);
     }//GEN-LAST:event_productTableMouseClicked
 
     private void productBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productBoxActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_productBoxActionPerformed
+
+    private void removeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeBtnActionPerformed
+        int selectedRow = (int) billList.getSelectedRow();
+        new PosSystemController(this).removeProductFromBill(selectedRow);
+    }//GEN-LAST:event_removeBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -668,7 +686,6 @@ public class PosView extends javax.swing.JFrame {
     private javax.swing.JButton jButton7;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -692,7 +709,6 @@ public class PosView extends javax.swing.JFrame {
     private javax.swing.JTable productTable;
     private javax.swing.JTextField qtyField;
     private javax.swing.JButton removeBtn;
-    private javax.swing.JTextField searchField;
     private javax.swing.JTextField searchProduct;
     private javax.swing.JTextField sellField;
     private javax.swing.JTextField stockField;
@@ -700,7 +716,7 @@ public class PosView extends javax.swing.JFrame {
     private javax.swing.JTextField totalField;
     private javax.swing.JTextField totalQtyField;
     // End of variables declaration//GEN-END:variables
-
+    private javax.swing.Timer searchTimer;
     public void setBarcodeField(String txt) {
         this.barcodeField.setText(txt);
     }
@@ -739,6 +755,9 @@ public class PosView extends javax.swing.JFrame {
     
     public void setProductBoxEmpty(){
         productBox.removeAllItems();
+    }
+    public void setProductBoxItem(String item){
+        productBox.addItem(item);
     }
     
     public void removeItemFromBill(int row){
