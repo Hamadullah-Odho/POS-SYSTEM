@@ -4,10 +4,13 @@ import controller.LoginController;
 import controller.PosSystemController;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import model.Category;
 import model.Product;
+import model.SaleItem;
 
 /**
  *
@@ -25,16 +28,20 @@ public class PosView extends javax.swing.JFrame {
 
     }
     
+    public void addToBill(Object[] row){
+        DefaultTableModel table = (DefaultTableModel) billList.getModel();
+        table.addRow(row);
+    }
+    
     public void getAllProducts(List<Product> products){
         DefaultTableModel table = (DefaultTableModel) productTable.getModel();
         table.setRowCount(0);
         
         for(Product p : products){
             
-            Category category = p.getCategory();
             Object[] row = {
+                p.getBarcode(),
                 p.getName(),
-                category.getName(),
                 p.getQuantity(),
                 p.getSellPrice()
             };
@@ -65,33 +72,32 @@ public class PosView extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         searchProduct = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        searchField2 = new javax.swing.JTextField();
         jPanel3 = new javax.swing.JPanel();
         productLabel8 = new javax.swing.JLabel();
-        totalAmount = new javax.swing.JTextField();
-        totalAmount1 = new javax.swing.JTextField();
-        totalAmount2 = new javax.swing.JTextField();
+        qtyField = new javax.swing.JTextField();
+        barcodeField = new javax.swing.JTextField();
         productLabel10 = new javax.swing.JLabel();
         productLabel5 = new javax.swing.JLabel();
         sellField = new javax.swing.JTextField();
         productLabel11 = new javax.swing.JLabel();
-        totalAmount3 = new javax.swing.JTextField();
+        totalField = new javax.swing.JTextField();
         productLabel12 = new javax.swing.JLabel();
-        paymentBox = new javax.swing.JComboBox<>();
+        productBox = new javax.swing.JComboBox<>();
         productLabel7 = new javax.swing.JLabel();
         addBtn = new javax.swing.JButton();
         completebtn = new javax.swing.JButton();
         productLabel13 = new javax.swing.JLabel();
-        totalAmount5 = new javax.swing.JTextField();
+        stockField = new javax.swing.JTextField();
+        paymentBox1 = new javax.swing.JComboBox<>();
         jPanel4 = new javax.swing.JPanel();
         productLabel9 = new javax.swing.JLabel();
-        totalAmount4 = new javax.swing.JTextField();
+        itemsField = new javax.swing.JTextField();
         productLabel14 = new javax.swing.JLabel();
-        totalAmount6 = new javax.swing.JTextField();
+        totalQtyField = new javax.swing.JTextField();
         productLabel15 = new javax.swing.JLabel();
-        totalAmount7 = new javax.swing.JTextField();
+        discountField = new javax.swing.JTextField();
         productLabel16 = new javax.swing.JLabel();
-        totalAmount8 = new javax.swing.JTextField();
+        totalBillField = new javax.swing.JTextField();
         removeBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -165,13 +171,10 @@ public class PosView extends javax.swing.JFrame {
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 30, 1280, 50));
 
-        billList.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
+        billList.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         billList.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "Name", "Qty", "Price", "Total"
@@ -218,13 +221,10 @@ public class PosView extends javax.swing.JFrame {
         productTable.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         productTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "Name", "Type", "Qty", "Price"
+                "Barcode", "Name", "Qty", "Price"
             }
         ) {
             Class[] types = new Class [] {
@@ -242,10 +242,13 @@ public class PosView extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        productTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                productTableMouseClicked(evt);
+            }
+        });
         jScrollPane2.setViewportView(productTable);
         if (productTable.getColumnModel().getColumnCount() > 0) {
-            productTable.getColumnModel().getColumn(1).setMinWidth(100);
-            productTable.getColumnModel().getColumn(1).setMaxWidth(150);
             productTable.getColumnModel().getColumn(2).setMinWidth(40);
             productTable.getColumnModel().getColumn(2).setMaxWidth(60);
             productTable.getColumnModel().getColumn(3).setMinWidth(80);
@@ -276,13 +279,6 @@ public class PosView extends javax.swing.JFrame {
         jLabel4.setText("Name / Barcode");
         getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 150, 30));
 
-        searchField2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                searchField2ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(searchField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 120, 290, 30));
-
         jPanel3.setBackground(new java.awt.Color(102, 102, 102));
         jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pos System", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 14))); // NOI18N
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -293,33 +289,32 @@ public class PosView extends javax.swing.JFrame {
         productLabel8.setText(" Stock");
         jPanel3.add(productLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 30, 50, 20));
 
-        totalAmount.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        totalAmount.setForeground(new java.awt.Color(51, 51, 51));
-        totalAmount.setText("1");
-        totalAmount.addKeyListener(new java.awt.event.KeyAdapter() {
+        qtyField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        qtyField.setForeground(new java.awt.Color(51, 51, 51));
+        qtyField.setText("1");
+        qtyField.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
-                totalAmountKeyTyped(evt);
+                qtyFieldKeyTyped(evt);
             }
         });
-        jPanel3.add(totalAmount, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 120, 50, 30));
+        jPanel3.add(qtyField, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 120, 50, 30));
 
-        totalAmount1.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        totalAmount1.setForeground(new java.awt.Color(51, 51, 51));
-        totalAmount1.addKeyListener(new java.awt.event.KeyAdapter() {
+        barcodeField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        barcodeField.setForeground(new java.awt.Color(51, 51, 51));
+        barcodeField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                barcodeFieldKeyReleased(evt);
+            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
-                totalAmount1KeyTyped(evt);
+                barcodeFieldKeyTyped(evt);
             }
         });
-        jPanel3.add(totalAmount1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
-
-        totalAmount2.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        totalAmount2.setForeground(new java.awt.Color(51, 51, 51));
-        jPanel3.add(totalAmount2, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 50, 120, 30));
+        jPanel3.add(barcodeField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
 
         productLabel10.setBackground(java.awt.Color.white);
         productLabel10.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         productLabel10.setForeground(java.awt.Color.white);
-        productLabel10.setText(" Name");
+        productLabel10.setText(" Products");
         jPanel3.add(productLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 30, 70, 20));
 
         productLabel5.setBackground(java.awt.Color.white);
@@ -351,9 +346,10 @@ public class PosView extends javax.swing.JFrame {
         productLabel11.setText(" Total Amount");
         jPanel3.add(productLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 100, 20));
 
-        totalAmount3.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        totalAmount3.setForeground(new java.awt.Color(51, 51, 51));
-        jPanel3.add(totalAmount3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 120, 100, 30));
+        totalField.setEditable(false);
+        totalField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        totalField.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel3.add(totalField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 120, 100, 30));
 
         productLabel12.setBackground(java.awt.Color.white);
         productLabel12.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
@@ -361,9 +357,13 @@ public class PosView extends javax.swing.JFrame {
         productLabel12.setText(" Qty");
         jPanel3.add(productLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 100, 40, 20));
 
-        paymentBox.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        paymentBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Cheque", "Credit Card", "Online Transfer", "N/A" }));
-        jPanel3.add(paymentBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 130, 30));
+        productBox.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        productBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                productBoxActionPerformed(evt);
+            }
+        });
+        jPanel3.add(productBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 50, 130, 30));
 
         productLabel7.setBackground(java.awt.Color.white);
         productLabel7.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
@@ -395,10 +395,14 @@ public class PosView extends javax.swing.JFrame {
         productLabel13.setText(" Barcode");
         jPanel3.add(productLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 70, 20));
 
-        totalAmount5.setEditable(false);
-        totalAmount5.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        totalAmount5.setForeground(new java.awt.Color(51, 51, 51));
-        jPanel3.add(totalAmount5, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 50, 70, 30));
+        stockField.setEditable(false);
+        stockField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        stockField.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel3.add(stockField, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 50, 70, 30));
+
+        paymentBox1.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        paymentBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Cheque", "Credit Card", "Online Transfer", "N/A" }));
+        jPanel3.add(paymentBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 130, 30));
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 160, 360, 280));
 
@@ -412,12 +416,12 @@ public class PosView extends javax.swing.JFrame {
         productLabel9.setText("Total Items");
         jPanel4.add(productLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, -1, 30));
 
-        totalAmount4.setBackground(new java.awt.Color(102, 102, 102));
-        totalAmount4.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        totalAmount4.setForeground(new java.awt.Color(51, 51, 51));
-        totalAmount4.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        totalAmount4.setText("0");
-        jPanel4.add(totalAmount4, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 40, 70, 30));
+        itemsField.setBackground(new java.awt.Color(102, 102, 102));
+        itemsField.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        itemsField.setForeground(new java.awt.Color(51, 51, 51));
+        itemsField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        itemsField.setText("0");
+        jPanel4.add(itemsField, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 40, 70, 30));
 
         productLabel14.setBackground(java.awt.Color.white);
         productLabel14.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -425,12 +429,12 @@ public class PosView extends javax.swing.JFrame {
         productLabel14.setText("Total Qty ");
         jPanel4.add(productLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, -1, 30));
 
-        totalAmount6.setBackground(new java.awt.Color(102, 102, 102));
-        totalAmount6.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        totalAmount6.setForeground(new java.awt.Color(51, 51, 51));
-        totalAmount6.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        totalAmount6.setText("0");
-        jPanel4.add(totalAmount6, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 80, 70, 30));
+        totalQtyField.setBackground(new java.awt.Color(102, 102, 102));
+        totalQtyField.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        totalQtyField.setForeground(new java.awt.Color(51, 51, 51));
+        totalQtyField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        totalQtyField.setText("0");
+        jPanel4.add(totalQtyField, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 80, 70, 30));
 
         productLabel15.setBackground(java.awt.Color.white);
         productLabel15.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -438,12 +442,12 @@ public class PosView extends javax.swing.JFrame {
         productLabel15.setText("Discount ");
         jPanel4.add(productLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, -1, 30));
 
-        totalAmount7.setBackground(new java.awt.Color(102, 102, 102));
-        totalAmount7.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        totalAmount7.setForeground(new java.awt.Color(51, 51, 51));
-        totalAmount7.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        totalAmount7.setText("0");
-        jPanel4.add(totalAmount7, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 120, 70, 30));
+        discountField.setBackground(new java.awt.Color(102, 102, 102));
+        discountField.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        discountField.setForeground(new java.awt.Color(51, 51, 51));
+        discountField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        discountField.setText("0");
+        jPanel4.add(discountField, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 120, 70, 30));
 
         productLabel16.setBackground(java.awt.Color.white);
         productLabel16.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -451,12 +455,12 @@ public class PosView extends javax.swing.JFrame {
         productLabel16.setText("Total Amount");
         jPanel4.add(productLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, -1, 30));
 
-        totalAmount8.setBackground(new java.awt.Color(102, 102, 102));
-        totalAmount8.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        totalAmount8.setForeground(new java.awt.Color(51, 51, 51));
-        totalAmount8.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        totalAmount8.setText("0");
-        jPanel4.add(totalAmount8, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 160, 70, 30));
+        totalBillField.setBackground(new java.awt.Color(102, 102, 102));
+        totalBillField.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        totalBillField.setForeground(new java.awt.Color(51, 51, 51));
+        totalBillField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        totalBillField.setText("0");
+        jPanel4.add(totalBillField, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 160, 70, 30));
 
         getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 450, 360, 260));
 
@@ -514,10 +518,6 @@ public class PosView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_searchProductActionPerformed
 
-    private void searchField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchField2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_searchField2ActionPerformed
-
     private void searchProductKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_searchProductKeyReleased
         DefaultTableModel table = (DefaultTableModel) productTable.getModel();
         PosSystemController controller = new PosSystemController(this);        
@@ -551,7 +551,21 @@ public class PosView extends javax.swing.JFrame {
     }//GEN-LAST:event_sellFieldKeyTyped
 
     private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
-    
+        
+
+        String productName = String.valueOf(productBox.getSelectedItem());
+        int qty = Integer.parseInt(qtyField.getText());
+        double sellPrice =  Double.parseDouble(sellField.getText());
+        double totalAmount = Double.parseDouble(totalField.getText());
+        
+        Object[] row = {
+            productName,
+            qty,
+            sellPrice,
+            totalAmount,
+        };
+        new PosSystemController(this).addProductToBill(row);
+        new PosSystemController(this).clearFields();
     }//GEN-LAST:event_addBtnActionPerformed
 
     private void completebtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_completebtnActionPerformed
@@ -566,19 +580,46 @@ public class PosView extends javax.swing.JFrame {
     }//GEN-LAST:event_completebtnActionPerformed
 
     private void removeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeBtnActionPerformed
-      
+      int selectedRow = (int) billList.getSelectedRow();
+      new PosSystemController(this).removeProductFromBill(selectedRow);
     }//GEN-LAST:event_removeBtnActionPerformed
 
-    private void totalAmount1KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_totalAmount1KeyTyped
+    private void barcodeFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_barcodeFieldKeyTyped
         char c = evt.getKeyChar();
         if(!Character.isDigit(c)){evt.consume();}
         
-    }//GEN-LAST:event_totalAmount1KeyTyped
+    }//GEN-LAST:event_barcodeFieldKeyTyped
 
-    private void totalAmountKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_totalAmountKeyTyped
+    private void qtyFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_qtyFieldKeyTyped
         char c = evt.getKeyChar();
         if(!Character.isDigit(c)){evt.consume();}
-    }//GEN-LAST:event_totalAmountKeyTyped
+    }//GEN-LAST:event_qtyFieldKeyTyped
+
+    private void barcodeFieldKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_barcodeFieldKeyReleased
+        
+    }//GEN-LAST:event_barcodeFieldKeyReleased
+
+    private void productTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_productTableMouseClicked
+         productBox.removeAllItems();
+        int selectedRow = (int) productTable.getSelectedRow();
+        if(selectedRow < 0){
+        return;
+        }
+        String barcode = String.valueOf(productTable.getValueAt(selectedRow, 0));
+        String name = String.valueOf(productTable.getValueAt(selectedRow, 1));
+        int qty = (int) productTable.getValueAt(selectedRow, 2);
+        double price = (double) productTable.getValueAt(selectedRow, 3);
+        
+        barcodeField.setText(barcode);
+        productBox.addItem(name);
+        stockField.setText(String.valueOf(qty));
+        sellField.setText(String.valueOf(price));
+        totalField.setText(String.valueOf(price));
+    }//GEN-LAST:event_productTableMouseClicked
+
+    private void productBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productBoxActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_productBoxActionPerformed
 
     /**
      * @param args the command line arguments
@@ -617,8 +658,11 @@ public class PosView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addBtn;
+    private javax.swing.JTextField barcodeField;
     private javax.swing.JTable billList;
     private javax.swing.JButton completebtn;
+    private javax.swing.JTextField discountField;
+    private javax.swing.JTextField itemsField;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
@@ -632,7 +676,8 @@ public class PosView extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JComboBox<String> menuBox;
-    private javax.swing.JComboBox<String> paymentBox;
+    private javax.swing.JComboBox<String> paymentBox1;
+    private javax.swing.JComboBox<String> productBox;
     private javax.swing.JLabel productLabel10;
     private javax.swing.JLabel productLabel11;
     private javax.swing.JLabel productLabel12;
@@ -645,19 +690,59 @@ public class PosView extends javax.swing.JFrame {
     private javax.swing.JLabel productLabel8;
     private javax.swing.JLabel productLabel9;
     private javax.swing.JTable productTable;
+    private javax.swing.JTextField qtyField;
     private javax.swing.JButton removeBtn;
     private javax.swing.JTextField searchField;
-    private javax.swing.JTextField searchField2;
     private javax.swing.JTextField searchProduct;
     private javax.swing.JTextField sellField;
-    private javax.swing.JTextField totalAmount;
-    private javax.swing.JTextField totalAmount1;
-    private javax.swing.JTextField totalAmount2;
-    private javax.swing.JTextField totalAmount3;
-    private javax.swing.JTextField totalAmount4;
-    private javax.swing.JTextField totalAmount5;
-    private javax.swing.JTextField totalAmount6;
-    private javax.swing.JTextField totalAmount7;
-    private javax.swing.JTextField totalAmount8;
+    private javax.swing.JTextField stockField;
+    private javax.swing.JTextField totalBillField;
+    private javax.swing.JTextField totalField;
+    private javax.swing.JTextField totalQtyField;
     // End of variables declaration//GEN-END:variables
+
+    public void setBarcodeField(String txt) {
+        this.barcodeField.setText(txt);
+    }
+
+    public void setDiscountField(String txt) {
+        this.discountField.setText(txt);
+    }
+
+    public void setItemsField(String txt) {
+        this.itemsField.setText(txt);
+    }
+
+    public void setQtyField(String txt) {
+        this.qtyField.setText(txt);
+    }
+
+    public void setSellField(String txt) {
+        this.sellField.setText(txt);
+    }
+
+    public void setStockField(String txt) {
+        this.stockField.setText(txt);
+    }
+
+    public void setTotalBillField(String txt) {
+        this.totalBillField.setText(txt);
+    }
+
+    public void setTotalField(String txt) {
+        this.totalField.setText(txt);
+    }
+
+    public void setTotalQtyField(String txt) {
+        this.totalQtyField.setText(txt);
+    }
+    
+    public void setProductBoxEmpty(){
+        productBox.removeAllItems();
+    }
+    
+    public void removeItemFromBill(int row){
+        DefaultTableModel table = (DefaultTableModel) billList.getModel();
+        table.removeRow(row);
+    }
 }

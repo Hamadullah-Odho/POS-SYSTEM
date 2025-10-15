@@ -17,8 +17,8 @@ public class PosSystem {
         UIManager.put("Component.background", Color.WHITE);
         UIManager.put("PasswordField.background", Color.WHITE);
         UIManager.put("TextField.background", Color.WHITE);
-        UIManager.put("Component.arc", 15);
-        UIManager.put("TextComponent.arc", 15);
+        UIManager.put("Component.arc", 20);
+        UIManager.put("TextComponent.arc", 20);
         UIManager.put("TextField.selectionBackground", new Color(153,51,255));
         UIManager.put("TextField.margin", new Insets(0,10,0,10));
         UIManager.put("PasswordField.margin", new Insets(0,10,0,10));
@@ -26,7 +26,7 @@ public class PosSystem {
         
         UIManager.put("Button.background", Color.WHITE);
         UIManager.put("Button.foreground", Color.BLACK);
-        UIManager.put("Button.arc", 15);
+        UIManager.put("Button.arc", 20);
         UIManager.put("Button.margin", new Insets(0, 15, 0, 15));
         
         UIManager.put("Button.hoverBackground",new Color(153,51,255));
