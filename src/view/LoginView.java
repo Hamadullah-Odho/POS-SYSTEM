@@ -68,7 +68,7 @@ public class LoginView extends javax.swing.JFrame {
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 30));
 
-        jPanel2.setBackground(new java.awt.Color(0, 204, 204));
+        jPanel2.setBackground(new java.awt.Color(51, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -83,7 +83,7 @@ public class LoginView extends javax.swing.JFrame {
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, 250, 40));
 
         usernameField.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
-        usernameField.setForeground(new java.awt.Color(51, 51, 51));
+        usernameField.setForeground(new java.awt.Color(51, 255, 255));
         usernameField.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 usernameFieldKeyTyped(evt);
@@ -97,7 +97,7 @@ public class LoginView extends javax.swing.JFrame {
         jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 80, 250, 40));
 
         passwordField.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
-        passwordField.setForeground(new java.awt.Color(51, 51, 51));
+        passwordField.setForeground(new java.awt.Color(51, 255, 255));
         passwordField.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 passwordFieldActionPerformed(evt);

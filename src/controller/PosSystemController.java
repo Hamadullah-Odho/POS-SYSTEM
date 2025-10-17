@@ -79,6 +79,9 @@ public class PosSystemController {
         posView.setTotalBillField("0");
         posView.setItemsField("0");
         posView.setDiscountField("0");
+        posView.setQtyField("1");
+        posView.setTotalQtyField("0");
+        posView.setDiscountField("0");
         posView.setProductBoxEmpty();
     
     }
@@ -133,7 +136,7 @@ public class PosSystemController {
         posView.setBillSystem(details);
         
     }
-       
+    
     
 }
 
