@@ -61,7 +61,7 @@ public class ProductDaoImpl implements ProductDao {
     }
 
     @Override
-    public Product searchProductById(int id) {
+    public Product getProductById(int id) {
         String query = "Select * From Products WHERE product_id = ?";
         Product product = null;
         CategoryDao categoryDao = new CategoryDaoImpl();
@@ -69,6 +69,39 @@ public class ProductDaoImpl implements ProductDao {
         try(Connection con = DBConnection.getConnection()){
             try(PreparedStatement ps = con.prepareStatement(query)){
                 ps.setInt(1, id);
+                try(ResultSet rs = ps.executeQuery()){
+                    
+                    if(rs.next()){
+                        product = new Product();
+                        Category category = categoryDao.getCategoryById(rs.getInt("category_id"));
+                        
+                        product.setId(rs.getInt("product_id"));
+                        product.setName(rs.getString("name"));
+                        product.setBarcode(rs.getString("barcode"));
+                        product.setCreateDate(rs.getString("created_at"));    
+                        product.setPurchasePrice(rs.getDouble("purchase_price"));
+                        product.setSellPrice(rs.getDouble("selling_price"));
+                        product.setQuantity(rs.getInt("quantity"));
+                        product.setCategory(category);
+                    }
+                }
+            }
+        }
+        catch(SQLException e){
+            System.out.println(e.getMessage());
+        }
+        return product;
+    }
+    
+    @Override
+    public Product getProductByBarcode(String barcode) {
+        String query = "Select * From Products WHERE barcode LIKE ?";
+        Product product = null;
+        CategoryDao categoryDao = new CategoryDaoImpl();
+        
+        try(Connection con = DBConnection.getConnection()){
+            try(PreparedStatement ps = con.prepareStatement(query)){
+                ps.setString(1, barcode);
                 try(ResultSet rs = ps.executeQuery()){
                     
                     if(rs.next()){

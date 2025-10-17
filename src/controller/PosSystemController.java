@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 import model.Product;
 import session.CurrentSession;
 import view.AdminView;
@@ -42,11 +43,13 @@ public class PosSystemController {
         posView.getAllProducts(products);
     }
     
-    public List<Product> searchProduct(String search){
+    public List<Product> searchProducts(String search){
     
         List<Product> foundProducts = new ArrayList<>();
         for(Product p : products){
-            if(p.getBarcode().startsWith(search.toLowerCase()) || p.getName().toLowerCase().contains(search.toLowerCase())){
+            if(p.getBarcode().startsWith(search.toLowerCase()) || 
+               p.getName().toLowerCase().contains(search.toLowerCase())){
+               
                 foundProducts.add(p);
             }
         }
@@ -73,9 +76,9 @@ public class PosSystemController {
         posView.setStockField("");
         posView.setSellField("");
         posView.setTotalField("");
-        posView.setTotalBillField("");
-        posView.setItemsField("");
-        posView.setDiscountField("");
+        posView.setTotalBillField("0");
+        posView.setItemsField("0");
+        posView.setDiscountField("0");
         posView.setProductBoxEmpty();
     
     }
@@ -90,6 +93,45 @@ public class PosSystemController {
             
         }
         else{return;}
+    }
+    
+    public void getProductByBarcode(String barcode){
+    
+        Product product = productDao.getProductByBarcode(barcode);
+        
+        if(product == null) {
+            clearFields();
+            posView.setBarcodeField(barcode);
+            return;
+        }
+        addProductToPosFields(product);
+        
+    }
+    
+    public void BillSystemDetails(DefaultTableModel productTable){
+        
+        int qty = 0;
+        double totalAmount = 0;
+        int items = 0;
+        double discount = 0;
+        
+        for(int i = 0 ; i < productTable.getRowCount() ; i++){ 
+            items += 1;
+            qty += Integer.parseInt(String.valueOf(productTable.getValueAt(i,1))); 
+            totalAmount += Double.parseDouble(String.valueOf(productTable.getValueAt(i, 3)));
+            
+        }
+       
+        
+        Object[] details = {
+            items,
+            qty,
+            discount,
+            totalAmount
+        };
+        
+        posView.setBillSystem(details);
+        
     }
        
     

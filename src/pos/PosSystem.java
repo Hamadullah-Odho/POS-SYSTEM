@@ -5,7 +5,6 @@ import java.awt.Color;
 import java.awt.Insets;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
-import view.LoginView;
 import view.PosView;
 
 public class PosSystem {
@@ -26,7 +25,7 @@ public class PosSystem {
         
         UIManager.put("Button.background", Color.WHITE);
         UIManager.put("Button.foreground", Color.BLACK);
-        UIManager.put("Button.arc", 20);
+        UIManager.put("Button .arc", 20);
         UIManager.put("Button.margin", new Insets(0, 15, 0, 15));
         
         UIManager.put("Button.hoverBackground",new Color(153,51,255));
