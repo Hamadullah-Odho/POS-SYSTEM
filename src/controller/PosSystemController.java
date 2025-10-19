@@ -38,7 +38,6 @@ public class PosSystemController {
         productDao = new ProductDaoImpl();
         saleDao = new SaleDaoImpl();
         saleItemDao = new SaleItemDaoImpl();
-        products = productDao.getProducts();
     }
     
     public void dashboard(JFrame frame){
@@ -52,14 +51,17 @@ public class PosSystemController {
         }
     }
     
+    // not used 
     public void loadAllProductsToTable(){
         
-        List<Product> products = productDao.getProducts();
+        products = productDao.getProducts();
         posView.getAllProducts(products);
     }
     
     public List<Product> searchProducts(String search){
-    
+        
+        products = productDao.getProducts();
+        
         List<Product> foundProducts = new ArrayList<>();
         for(Product p : products){
             if(p.getBarcode().startsWith(search.toLowerCase()) || 
@@ -97,6 +99,7 @@ public class PosSystemController {
         posView.setQtyField("1");
         posView.setTotalQtyField("0");
         posView.setDiscountField("0");
+        posView.setSearchField("");
         posView.setProductBoxEmpty();
     
     }
@@ -172,7 +175,6 @@ public class PosSystemController {
         if(saleId > 0){
             sale = saleDao.getSaleById(saleId);
             completeSaleItem(posView.getCartTable(), sale);
-            JOptionPane.showMessageDialog(null,"Completed");
         }
         else{
             JOptionPane.showMessageDialog(null, "Failed To Complete Sale", "Sale Error", JOptionPane.WARNING_MESSAGE);
@@ -236,6 +238,7 @@ public class PosSystemController {
                 finally{
                     JOptionPane.showMessageDialog(null, "Sale Completed SuccessFully");
                     posView.emptyCartTable();
+                    clearFields();
                 }
             }
             

@@ -156,19 +156,7 @@ public class AdminView extends javax.swing.JFrame {
         if(selectedItem == null){
             return;
         }
-        if(selectedItem.equalsIgnoreCase("Logout")){
-            int choice = JOptionPane.showConfirmDialog(null, "Are you Sure you want to logout?",
-                    "LOGOUT", JOptionPane.YES_NO_OPTION , JOptionPane.QUESTION_MESSAGE);
-            
-            if(choice == JOptionPane.YES_OPTION){
-                new LoginController().logout();
-                new LoginView().setVisible(true);
-                this.dispose();
-            }
-            else{
-                return;
-            }
-        }
+        new LoginController(new LoginView() , this).logout(selectedItem);
     }//GEN-LAST:event_menuBoxActionPerformed
 
     private void posBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_posBtnActionPerformed

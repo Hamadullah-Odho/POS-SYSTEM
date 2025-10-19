@@ -20,6 +20,7 @@ public class LoginView extends javax.swing.JFrame {
      */
     public LoginView() {
         initComponents();
+         loginController = new LoginController(this);
         
     }
 
@@ -141,31 +142,42 @@ public class LoginView extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void passwordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordFieldActionPerformed
-        // TODO add your handling code here:
+        if(passwordField.getText().trim().isEmpty() || usernameField.getText().trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Enter Crenditials");
+            return;
+        }
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+        loginController.login(username, password);
+        
     }//GEN-LAST:event_passwordFieldActionPerformed
 
     private void signInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signInBtnActionPerformed
+        
+        if(passwordField.getText().trim().isEmpty() || usernameField.getText().trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Enter Crenditials");
+            return;
+        }
+        
         String username = usernameField.getText();
         String password = passwordField.getText();
         
-        LoginController loginController = new LoginController();
-        
-        boolean success = loginController.login(username, password);
-        
-        if(success){
-            User user = CurrentSession.getCurrentUser();
-            if(user.getRole().equalsIgnoreCase("Admin")){
-                new AdminView().setVisible(true);
-                this.setVisible(false);
-            }
-            else{
-                new PosView().setVisible(true);
-                this.setVisible(false);
-            }
-        }
-        else{
-            JOptionPane.showMessageDialog(null, "Enter Correct Crenditials");
-        }
+//        boolean success = loginController.login(username, password);
+//        
+//        if(success){
+//            User user = CurrentSession.getCurrentUser();
+//            if(user.getRole().equalsIgnoreCase("Admin")){
+//                new AdminView().setVisible(true);
+//                this.setVisible(false);
+//            }
+//            else{
+//                new PosView().setVisible(true);
+//                this.setVisible(false);
+//            }
+//        }
+//        else{
+//            JOptionPane.showMessageDialog(null, "Enter Correct Crenditials");
+//        }
     }//GEN-LAST:event_signInBtnActionPerformed
 
     private void usernameFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_usernameFieldKeyTyped
@@ -226,4 +238,5 @@ public class LoginView extends javax.swing.JFrame {
     private javax.swing.JButton signInBtn;
     private javax.swing.JTextField usernameField;
     // End of variables declaration//GEN-END:variables
+    private LoginController loginController;
 }

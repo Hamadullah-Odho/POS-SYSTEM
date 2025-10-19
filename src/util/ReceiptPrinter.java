@@ -43,9 +43,9 @@ public class ReceiptPrinter implements Printable {
         y += 15;
 
         // ===== Details Section =====
-        g.drawString(String.format("%-9s: %s", "User", userName), 0, y);
+        g.drawString(String.format("%-5s: %s", "User", userName), 0, y);
         y += 12;
-        g.drawString(String.format("%-9s: %s", "Date", dateAndTime), 0, y);
+        g.drawString(String.format("%-5s: %s", "Date", dateAndTime), 0, y);
         y += 12;
         g.drawString("-".repeat(LINE_WIDTH), 0, y);
         y += 15;

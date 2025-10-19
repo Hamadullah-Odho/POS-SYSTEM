@@ -134,7 +134,7 @@ public class ProductDaoImpl implements ProductDao {
             try(PreparedStatement ps = con.prepareStatement(query)){
                 ps.setInt(1, quantity);
                 ps.setInt(2, productId);
-                ps.executeQuery();
+                ps.executeUpdate();
             }
         }
         catch(SQLException e){

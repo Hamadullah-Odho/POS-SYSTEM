@@ -22,7 +22,7 @@ public class PosView extends javax.swing.JFrame {
     public PosView() {
         initComponents();
         controller = new PosSystemController(this);
-        controller.loadAllProductsToTable();
+        //controller.loadAllProductsToTable();
     }
     
     private void runProductSearch() {
@@ -33,7 +33,7 @@ public class PosView extends javax.swing.JFrame {
             @Override
             protected List<Product> doInBackground() {
                 if (search.isEmpty()) {
-                    controller.loadAllProductsToTable();
+                    emptyProductTable();
                     return null;
                 } else {
                     return controller.searchProducts(search);
@@ -511,20 +511,8 @@ public class PosView extends javax.swing.JFrame {
         String selectedItem = String.valueOf(menuBox.getSelectedItem());
         if(selectedItem == null){
             return;
-        }
-        if(selectedItem.equalsIgnoreCase("Logout")){
-            int choice = JOptionPane.showConfirmDialog(null, "Are you Sure you want to logout?",
-                "LOGOUT", JOptionPane.YES_NO_OPTION , JOptionPane.QUESTION_MESSAGE);
-
-            if(choice == JOptionPane.YES_OPTION){
-                new LoginController().logout();
-                new LoginView().setVisible(true);
-                this.dispose();
-            }
-            else{
-                return;
-            }
-        }
+        }        
+        new LoginController(new LoginView() , this).logout(selectedItem);
     }//GEN-LAST:event_menuBoxActionPerformed
 
     private void getProductsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_getProductsBtnActionPerformed
@@ -621,16 +609,18 @@ public class PosView extends javax.swing.JFrame {
             controller.clearFields();
             return;
         }
-        
         controller.getProductByBarcode(barcodeField.getText());
     }//GEN-LAST:event_barcodeFieldKeyReleased
 
     private void productTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_productTableMouseClicked
-         productBox.removeAllItems();
+        
+        productBox.removeAllItems();
         int selectedRow = (int) productTable.getSelectedRow();
+        
         if(selectedRow < 0){
         return;
         }
+        
         String barcode = String.valueOf(productTable.getValueAt(selectedRow, 0));
         String name = String.valueOf(productTable.getValueAt(selectedRow, 1));
         int qty = (int) productTable.getValueAt(selectedRow, 2);
@@ -803,6 +793,10 @@ public class PosView extends javax.swing.JFrame {
         table.removeRow(row);
     }
     
+    public void setSearchField(String txt){
+        this.searchProduct.setText("");
+    }
+    
     
     public void setBillSystem(Object[] details){
        
@@ -827,6 +821,11 @@ public class PosView extends javax.swing.JFrame {
     public void emptyCartTable(){
         DefaultTableModel cartTable = (DefaultTableModel) billList.getModel();
         cartTable.setRowCount(0);
+    }
+    
+    public void emptyProductTable(){
+        DefaultTableModel Table = (DefaultTableModel) productTable.getModel();
+        Table.setRowCount(0);
     }
     
     
