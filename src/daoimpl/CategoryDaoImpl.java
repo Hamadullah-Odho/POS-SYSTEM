@@ -1,6 +1,6 @@
 package daoimpl;
 
-import PosSystem.connection.DBConnection;
+import connection.DBConnection;
 import dao.CategoryDao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;

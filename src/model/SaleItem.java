@@ -6,7 +6,8 @@ public class SaleItem {
     private Sale sale;
     private Product product;
     private  int quantity;
-    private double price;
+    private double purchasePrice;
+    private double sellPrice;
     private double subTotal;
 
     public int getId() {
@@ -41,12 +42,20 @@ public class SaleItem {
         this.quantity = quantity;
     }
 
-    public double getPrice() {
-        return price;
+    public double getsellPrice() {
+        return sellPrice;
+    }
+    
+    public double getPurchasePrice() {
+        return purchasePrice;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void setPurchasePrice(double purchasePrice) {
+        this.purchasePrice = purchasePrice;
+    }
+
+    public void setsellPrice(double sellPrice) {
+        this.sellPrice = sellPrice;
     }
 
     public double getSubTotal() {

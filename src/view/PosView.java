@@ -115,7 +115,7 @@ public class PosView extends javax.swing.JFrame {
         completebtn = new javax.swing.JButton();
         productLabel13 = new javax.swing.JLabel();
         stockField = new javax.swing.JTextField();
-        paymentBox1 = new javax.swing.JComboBox<>();
+        paymentBox = new javax.swing.JComboBox<>();
         billSystemPanel = new javax.swing.JPanel();
         totalQtyField = new javax.swing.JTextField();
         discountField = new javax.swing.JTextField();
@@ -423,9 +423,9 @@ public class PosView extends javax.swing.JFrame {
         stockField.setForeground(new java.awt.Color(255, 255, 255));
         posSystemPanel.add(stockField, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 50, 70, 30));
 
-        paymentBox1.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        paymentBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Cheque", "Credit Card", "Online Transfer", "N/A" }));
-        posSystemPanel.add(paymentBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 130, 30));
+        paymentBox.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        paymentBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Cheque", "Credit Card", "Online Transfer", "N/A" }));
+        posSystemPanel.add(paymentBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 130, 30));
 
         getContentPane().add(posSystemPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 160, 360, 280));
 
@@ -595,12 +595,13 @@ public class PosView extends javax.swing.JFrame {
 
     private void completebtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_completebtnActionPerformed
 
-        int choice  = JOptionPane.showConfirmDialog(null, "Are you sure you want to complete transaction?",
-            "Confirm Transaction", JOptionPane.YES_NO_OPTION);
+        int choice  = JOptionPane.showConfirmDialog(null, "Are you sure you want to complete Sale?",
+            "Confirm Sale", JOptionPane.YES_NO_OPTION);
 
         if(choice == JOptionPane.NO_OPTION){
             return;
         }
+        controller.completeSale();
         
     }//GEN-LAST:event_completebtnActionPerformed
 
@@ -728,7 +729,7 @@ public class PosView extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JComboBox<String> menuBox;
-    private javax.swing.JComboBox<String> paymentBox1;
+    private javax.swing.JComboBox<String> paymentBox;
     private javax.swing.JPanel posSystemPanel;
     private javax.swing.JComboBox<String> productBox;
     private javax.swing.JLabel productLabel10;
@@ -810,4 +811,23 @@ public class PosView extends javax.swing.JFrame {
         discountField.setText(String.valueOf(details[2]));
         billField.setText(String.valueOf(details[3]));
     }
+    
+    public double getTotalBill(){
+        return Double.parseDouble(billField.getText());
+    }
+    
+    public String getPaymentType(){
+        return String.valueOf(paymentBox.getSelectedItem());
+    }
+    
+    public DefaultTableModel getCartTable(){
+        return (DefaultTableModel) billList.getModel();
+    }
+    
+    public void emptyCartTable(){
+        DefaultTableModel cartTable = (DefaultTableModel) billList.getModel();
+        cartTable.setRowCount(0);
+    }
+    
+    
 }
