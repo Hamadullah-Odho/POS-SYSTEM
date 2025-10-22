@@ -70,13 +70,9 @@ CREATE TABLE sale_item(
     sale_id INT,                                   -- Reference to sale
     product_id INT,                                -- Reference to product sold
     quantity INT,                                  -- Quantity sold
-    price DECIMAL(10,2),                           -- Selling price per item
+    sell_price DECIMAL(10,2),                      -- Selling price per item
+    purchase_price DECIMAL(10,2),                  -- Purchasing price per item
     subtotal DECIMAL(10,2),                        -- Total = price * quantity
     FOREIGN KEY (sale_id) REFERENCES sales(sale_id),
     FOREIGN KEY (product_id) REFERENCES products(product_id)
 );
-
--- =====================================================
--- DROP TABLE EXAMPLE (Use only when needed)
--- =====================================================
--- DROP TABLE sale_item;
