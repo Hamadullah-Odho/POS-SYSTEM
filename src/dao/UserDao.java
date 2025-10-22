@@ -1,6 +1,6 @@
 package dao;
 
-import PosSystem.model.User;
+import model.User;
 import java.util.List;
 
 public interface UserDao {
@@ -9,5 +9,6 @@ public interface UserDao {
     public boolean addUser(User u);
     public boolean updateUser(User u);
     public User searchUserByName(String name);
+    public User searchUserById(int id);
     
 }

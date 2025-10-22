@@ -1,4 +1,4 @@
-package PosSystem.model;
+package model;
 
 public class Sale {
 

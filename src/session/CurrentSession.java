@@ -1,6 +1,6 @@
 package session;
 
-import PosSystem.model.User;
+import model.User;
 
 public class CurrentSession {
     

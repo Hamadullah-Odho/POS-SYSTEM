@@ -1,4 +1,4 @@
-package PosSystem.model;
+package model;
 
 public class Product {
     
@@ -6,8 +6,35 @@ public class Product {
     private String name;
     private String barcode;
     private Category category;
-    private double price;
     private String createDate;
+    private double purchasePrice;
+    private double sellPrice;
+    private int quantity;
+    
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+   
+
+    public double getPurchasePrice() {
+        return purchasePrice;
+    }
+
+    public void setPurchasePrice(double purchasePrice) {
+        this.purchasePrice = purchasePrice;
+    }
+
+    public double getSellPrice() {
+        return sellPrice;
+    }
+
+    public void setSellPrice(double sellPrice) {
+        this.sellPrice = sellPrice;
+    }
 
     public int getId() {
         return id;
@@ -41,13 +68,6 @@ public class Product {
         this.category = category;
     }
 
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
 
     public String getCreateDate() {
         return createDate;

@@ -18,6 +18,7 @@ public class AdminView extends javax.swing.JFrame {
      */
     public AdminView() {
         initComponents();
+       
     }
 
     /**
@@ -34,10 +35,10 @@ public class AdminView extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         menuBox = new javax.swing.JComboBox<>();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        reportBtn = new javax.swing.JButton();
+        employeeBtn = new javax.swing.JButton();
+        inventoryBtn = new javax.swing.JButton();
+        posBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
@@ -80,51 +81,56 @@ public class AdminView extends javax.swing.JFrame {
         });
         jPanel2.add(menuBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(1180, 0, 100, 50));
 
-        jButton2.setBackground(new java.awt.Color(51, 51, 51));
-        jButton2.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/reportsIcon.png"))); // NOI18N
-        jButton2.setText("REPORT");
-        jButton2.setBorder(null);
-        jButton2.setIconTextGap(15);
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        reportBtn.setBackground(new java.awt.Color(51, 51, 51));
+        reportBtn.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        reportBtn.setForeground(new java.awt.Color(255, 255, 255));
+        reportBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/reportsIcon.png"))); // NOI18N
+        reportBtn.setText("REPORT");
+        reportBtn.setBorder(null);
+        reportBtn.setIconTextGap(15);
+        reportBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                reportBtnActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 0, 160, 50));
+        jPanel2.add(reportBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 0, 160, 50));
 
-        jButton3.setBackground(new java.awt.Color(51, 51, 51));
-        jButton3.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/viewUser.png"))); // NOI18N
-        jButton3.setText("EMPLOYEES");
-        jButton3.setBorder(null);
-        jButton3.setIconTextGap(15);
-        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 0, 160, 50));
+        employeeBtn.setBackground(new java.awt.Color(51, 51, 51));
+        employeeBtn.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        employeeBtn.setForeground(new java.awt.Color(255, 255, 255));
+        employeeBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/viewUser.png"))); // NOI18N
+        employeeBtn.setText("EMPLOYEES");
+        employeeBtn.setBorder(null);
+        employeeBtn.setIconTextGap(15);
+        jPanel2.add(employeeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 0, 160, 50));
 
-        jButton4.setBackground(new java.awt.Color(51, 51, 51));
-        jButton4.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/productIcon.png"))); // NOI18N
-        jButton4.setText("INVENTORY");
-        jButton4.setBorder(null);
-        jButton4.setIconTextGap(15);
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
+        inventoryBtn.setBackground(new java.awt.Color(51, 51, 51));
+        inventoryBtn.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        inventoryBtn.setForeground(new java.awt.Color(255, 255, 255));
+        inventoryBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/productIcon.png"))); // NOI18N
+        inventoryBtn.setText("INVENTORY");
+        inventoryBtn.setBorder(null);
+        inventoryBtn.setIconTextGap(15);
+        inventoryBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
+                inventoryBtnActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 0, 170, 50));
+        jPanel2.add(inventoryBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 0, 170, 50));
 
-        jButton5.setBackground(new java.awt.Color(51, 51, 51));
-        jButton5.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-        jButton5.setForeground(new java.awt.Color(255, 255, 255));
-        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/addProductIcon.png"))); // NOI18N
-        jButton5.setText("POS SYSTEM");
-        jButton5.setBorder(null);
-        jButton5.setIconTextGap(15);
-        jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 0, 160, 50));
+        posBtn.setBackground(new java.awt.Color(51, 51, 51));
+        posBtn.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        posBtn.setForeground(new java.awt.Color(255, 255, 255));
+        posBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/addProductIcon.png"))); // NOI18N
+        posBtn.setText("POS SYSTEM");
+        posBtn.setBorder(null);
+        posBtn.setIconTextGap(15);
+        posBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                posBtnActionPerformed(evt);
+            }
+        });
+        jPanel2.add(posBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 0, 160, 50));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 30, 1280, 50));
 
@@ -136,13 +142,13 @@ public class AdminView extends javax.swing.JFrame {
         System.exit(0);
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void reportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_reportBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_reportBtnActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void inventoryBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inventoryBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_inventoryBtnActionPerformed
 
     private void menuBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuBoxActionPerformed
         
@@ -150,20 +156,13 @@ public class AdminView extends javax.swing.JFrame {
         if(selectedItem == null){
             return;
         }
-        if(selectedItem.equalsIgnoreCase("Logout")){
-            int choice = JOptionPane.showConfirmDialog(null, "Are you Sure you want to logout?",
-                    "LOGOUT", JOptionPane.YES_NO_OPTION , JOptionPane.QUESTION_MESSAGE);
-            
-            if(choice == JOptionPane.YES_OPTION){
-                new LoginController().logout();
-                new LoginView().setVisible(true);
-                this.dispose();
-            }
-            else{
-                return;
-            }
-        }
+        new LoginController(new LoginView() , this).logout(selectedItem);
     }//GEN-LAST:event_menuBoxActionPerformed
+
+    private void posBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_posBtnActionPerformed
+        this.setVisible(false);
+        new PosView().setVisible(true);
+    }//GEN-LAST:event_posBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -201,14 +200,14 @@ public class AdminView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton employeeBtn;
+    private javax.swing.JButton inventoryBtn;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JComboBox<String> menuBox;
+    private javax.swing.JButton posBtn;
+    private javax.swing.JButton reportBtn;
     // End of variables declaration//GEN-END:variables
 }

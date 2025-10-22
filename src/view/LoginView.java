@@ -4,12 +4,9 @@
  */
 package view;
 
-import PosSystem.model.User;
+import model.User;
 import controller.LoginController;
-import java.awt.Color;
-import java.awt.Insets;
 import javax.swing.JOptionPane;
-import javax.swing.UIManager;
 import session.CurrentSession;
 
 /**
@@ -23,6 +20,7 @@ public class LoginView extends javax.swing.JFrame {
      */
     public LoginView() {
         initComponents();
+         loginController = new LoginController(this);
         
     }
 
@@ -71,7 +69,7 @@ public class LoginView extends javax.swing.JFrame {
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 30));
 
-        jPanel2.setBackground(new java.awt.Color(0, 204, 204));
+        jPanel2.setBackground(new java.awt.Color(51, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -86,7 +84,12 @@ public class LoginView extends javax.swing.JFrame {
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, 250, 40));
 
         usernameField.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
-        usernameField.setForeground(new java.awt.Color(51, 51, 51));
+        usernameField.setForeground(new java.awt.Color(51, 255, 255));
+        usernameField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                usernameFieldKeyTyped(evt);
+            }
+        });
         jPanel2.add(usernameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 190, 390, 40));
 
         jLabel3.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
@@ -95,10 +98,15 @@ public class LoginView extends javax.swing.JFrame {
         jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 80, 250, 40));
 
         passwordField.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
-        passwordField.setForeground(new java.awt.Color(51, 51, 51));
+        passwordField.setForeground(new java.awt.Color(51, 255, 255));
         passwordField.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 passwordFieldActionPerformed(evt);
+            }
+        });
+        passwordField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                passwordFieldKeyTyped(evt);
             }
         });
         jPanel2.add(passwordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 280, 390, 40));
@@ -134,31 +142,53 @@ public class LoginView extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void passwordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordFieldActionPerformed
-        // TODO add your handling code here:
+        if(passwordField.getText().trim().isEmpty() || usernameField.getText().trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Enter Crenditials");
+            return;
+        }
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+        loginController.login(username, password);
+        
     }//GEN-LAST:event_passwordFieldActionPerformed
 
     private void signInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signInBtnActionPerformed
+        
+        if(passwordField.getText().trim().isEmpty() || usernameField.getText().trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Enter Crenditials");
+            return;
+        }
+        
         String username = usernameField.getText();
         String password = passwordField.getText();
         
-        LoginController loginController = new LoginController();
-        
-        boolean success = loginController.login(username, password);
-        
-        if(success){
-            User user = CurrentSession.getCurrentUser();
-            if(user.getRole().equalsIgnoreCase("Admin")){
-                new AdminView().setVisible(true);
-                this.setVisible(false);
-            }
-            else{
-                return;
-            }
-        }
-        else{
-            JOptionPane.showMessageDialog(null, "Enter Correct Crenditials");
-        }
+//        boolean success = loginController.login(username, password);
+//        
+//        if(success){
+//            User user = CurrentSession.getCurrentUser();
+//            if(user.getRole().equalsIgnoreCase("Admin")){
+//                new AdminView().setVisible(true);
+//                this.setVisible(false);
+//            }
+//            else{
+//                new PosView().setVisible(true);
+//                this.setVisible(false);
+//            }
+//        }
+//        else{
+//            JOptionPane.showMessageDialog(null, "Enter Correct Crenditials");
+//        }
     }//GEN-LAST:event_signInBtnActionPerformed
+
+    private void usernameFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_usernameFieldKeyTyped
+        char c = evt.getKeyChar();
+        if(c == ' '){evt.consume();}
+    }//GEN-LAST:event_usernameFieldKeyTyped
+
+    private void passwordFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_passwordFieldKeyTyped
+        char c = evt.getKeyChar();
+        if(c == ' '){evt.consume();}
+    }//GEN-LAST:event_passwordFieldKeyTyped
 
     /**
      * @param args the command line arguments
@@ -208,4 +238,5 @@ public class LoginView extends javax.swing.JFrame {
     private javax.swing.JButton signInBtn;
     private javax.swing.JTextField usernameField;
     // End of variables declaration//GEN-END:variables
+    private LoginController loginController;
 }
