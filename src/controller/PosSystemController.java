@@ -75,6 +75,7 @@ public class PosSystemController {
     
     public void addProductToBill(Object[] row){
         posView.addToBill(row);
+        posView.emptyProductTable();
     }
     
     public void addProductToPosFields(Product product){
@@ -116,17 +117,17 @@ public class PosSystemController {
         else{return;}
     }
     
-    public void getProductByBarcode(String barcode){
+    public boolean getProductByBarcode(String barcode){
     
         Product product = productDao.getProductByBarcode(barcode);
         
         if(product == null) {
             clearFields();
             posView.setBarcodeField(barcode);
-            return;
+            return false;
         }
         addProductToPosFields(product);
-        
+        return true;
     }
     
     public void BillSystemDetails(DefaultTableModel productTable){
@@ -217,10 +218,9 @@ public class PosSystemController {
     
     public void printReceipt(List<SaleItem> cartItems){
            
-        int printChoice = JOptionPane.showConfirmDialog(null,"Print Receipt?", "Receipt Confirmation",
-                JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
-        
-        if(printChoice == JOptionPane.YES_OPTION){
+//        int printChoice = JOptionPane.showConfirmDialog(null,"Print Receipt?", "Receipt Confirmation",
+//                JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
+//        
             
             String username = CurrentSession.getCurrentUser().getName();
             String dateAndTime = DateAndTimeUtil.getCurrentDate() + " | " + DateAndTimeUtil.getCurrentTime();
@@ -229,25 +229,19 @@ public class PosSystemController {
             
             job.setPrintable(new ReceiptPrinter(cartItems , username, dateAndTime));
         
-            if (job.printDialog()) {
-                try {
-                    job.print();
-                } catch (PrinterException ex) {
-                    ex.printStackTrace();
-                }
-                finally{
-                    JOptionPane.showMessageDialog(null, "Sale Completed SuccessFully");
-                    posView.emptyCartTable();
-                    clearFields();
-                }
+            try {
+                job.print();
+            } catch (PrinterException ex) {
+                ex.printStackTrace();
             }
-            
-        }
-        else{
-            JOptionPane.showMessageDialog(null,"Sale Completed SuccessFully");
-            posView.emptyCartTable();
-        }
-        
+            finally{
+                JOptionPane.showMessageDialog(null, "Sale Completed SuccessFully");
+                posView.emptyCartTable();
+                clearFields();
+                posView.emptyProductTable();
+            }
+
+                   
     }
 }
 

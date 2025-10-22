@@ -35,7 +35,7 @@ public class SaleItemDaoImpl implements SaleItemDao{
                     ps.setInt(3, s.getQuantity());
                     ps.setDouble(4,s.getPurchasePrice());
                     ps.setDouble(5, s.getsellPrice());
-                    ps.setDouble(6, s.getPurchasePrice());
+                    ps.setDouble(6, s.getSubTotal());
                     productDao.updateStock(s.getProduct().getId(), s.getQuantity());
                     ps.addBatch();
                 

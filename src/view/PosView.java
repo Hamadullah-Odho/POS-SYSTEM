@@ -2,6 +2,7 @@ package view;
 
 import controller.LoginController;
 import controller.PosSystemController;
+import java.awt.event.KeyEvent;
 import java.util.Arrays;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -323,6 +324,9 @@ public class PosView extends javax.swing.JFrame {
         barcodeField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         barcodeField.setForeground(new java.awt.Color(255, 255, 255));
         barcodeField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                barcodeFieldKeyPressed(evt);
+            }
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 barcodeFieldKeyReleased(evt);
             }
@@ -609,7 +613,11 @@ public class PosView extends javax.swing.JFrame {
             controller.clearFields();
             return;
         }
-        controller.getProductByBarcode(barcodeField.getText());
+        boolean found = controller.getProductByBarcode(barcodeField.getText());
+        
+        if(found){
+            addBtn.doClick();
+        }
     }//GEN-LAST:event_barcodeFieldKeyReleased
 
     private void productTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_productTableMouseClicked
@@ -634,6 +642,11 @@ public class PosView extends javax.swing.JFrame {
         p.setQuantity(qty);
         
         controller.addProductToPosFields(p);
+        searchProduct.setText("");
+        
+        if(evt.getClickCount() == 2){
+            addBtn.doClick();
+        }
     }//GEN-LAST:event_productTableMouseClicked
 
     private void productBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productBoxActionPerformed
@@ -665,6 +678,13 @@ public class PosView extends javax.swing.JFrame {
         
         totalField.setText(String.valueOf(sellAmount * qty));
     }//GEN-LAST:event_qtyFieldKeyReleased
+
+    private void barcodeFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_barcodeFieldKeyPressed
+
+        if(evt.getKeyCode() == KeyEvent.VK_ENTER){
+            addBtn.doClick();
+        }
+    }//GEN-LAST:event_barcodeFieldKeyPressed
 
     /**
      * @param args the command line arguments
