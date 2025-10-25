@@ -8,7 +8,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
+import model.Product;
 import model.SaleItem;
 
 public class SaleItemDaoImpl implements SaleItemDao{
@@ -60,5 +62,32 @@ public class SaleItemDaoImpl implements SaleItemDao{
     public boolean searchSaleItemByProduct(int ProductId) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+
+    @Override
+    public List<Product> getTopSellingProduct() {
+   
+        String query = "SELECT product_id, SUM(quantity) AS sold_quantity from sale_item GROUP BY product_id ORDER BY sold_quantity DESC LIMIT 25";
+        List<Product> items = new ArrayList<>();
+        ProductDao productDao = new ProductDaoImpl();
+        
+        try(Connection con = DBConnection.getConnection()){
+            try(PreparedStatement ps = con.prepareStatement(query)){
+                try(ResultSet rs = ps.executeQuery()){
+                    
+                    while(rs.next()){
+                        
+                        Product product = productDao.getProductById(rs.getInt("product_id"));
+                        items.add(product);
+                    }
+                } 
+            }
+        
+        }
+        catch(SQLException e){
+          e.printStackTrace();
+        }
+        return items;
+    }
+    
     
 }
