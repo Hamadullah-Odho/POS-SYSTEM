@@ -25,7 +25,7 @@ public class AdminView extends javax.swing.JFrame {
     public AdminView() {
         initComponents();
         dashboardController = new DashboardController(this);
-        dashboardController.showTopSellItems();
+        dashboardController.showDashboardDetails();
        
     }
 
@@ -51,27 +51,27 @@ public class AdminView extends javax.swing.JFrame {
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
+        profitField = new javax.swing.JTextField();
         jPanel5 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        activeSellField = new javax.swing.JTextField();
         jPanel7 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        itemSoldField = new javax.swing.JTextField();
         jPanel9 = new javax.swing.JPanel();
         jPanel10 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        totalSalesField = new javax.swing.JTextField();
         jPanel11 = new javax.swing.JPanel();
         jPanel12 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        jTextField6 = new javax.swing.JTextField();
+        currentSalesField = new javax.swing.JTextField();
         jPanel13 = new javax.swing.JPanel();
         jPanel14 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        lowQtyField = new javax.swing.JTextField();
         jPanel15 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -198,12 +198,12 @@ public class AdminView extends javax.swing.JFrame {
         jLabel2.setText("PROFIT");
         jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 20));
 
-        jTextField4.setBackground(new java.awt.Color(51, 51, 51));
-        jTextField4.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
-        jTextField4.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        jTextField4.setText("0");
-        jTextField4.setBorder(null);
-        jPanel3.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
+        profitField.setBackground(new java.awt.Color(51, 51, 51));
+        profitField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
+        profitField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        profitField.setText("0");
+        profitField.setBorder(null);
+        jPanel3.add(profitField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 510, 200, 120));
 
@@ -220,12 +220,17 @@ public class AdminView extends javax.swing.JFrame {
         jLabel6.setText("ACTIVE SELL");
         jPanel5.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 20));
 
-        jTextField2.setBackground(new java.awt.Color(51, 51, 51));
-        jTextField2.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
-        jTextField2.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        jTextField2.setText("0");
-        jTextField2.setBorder(null);
-        jPanel5.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
+        activeSellField.setBackground(new java.awt.Color(51, 51, 51));
+        activeSellField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
+        activeSellField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        activeSellField.setText("0");
+        activeSellField.setBorder(null);
+        activeSellField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                activeSellFieldActionPerformed(evt);
+            }
+        });
+        jPanel5.add(activeSellField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
 
         getContentPane().add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 130, 200, 120));
 
@@ -242,12 +247,12 @@ public class AdminView extends javax.swing.JFrame {
         jLabel5.setText("ITEM SOLD");
         jPanel7.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 20));
 
-        jTextField3.setBackground(new java.awt.Color(51, 51, 51));
-        jTextField3.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
-        jTextField3.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        jTextField3.setText("0");
-        jTextField3.setBorder(null);
-        jPanel7.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
+        itemSoldField.setBackground(new java.awt.Color(51, 51, 51));
+        itemSoldField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
+        itemSoldField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        itemSoldField.setText("0");
+        itemSoldField.setBorder(null);
+        jPanel7.add(itemSoldField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
 
         getContentPane().add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 320, 200, 120));
 
@@ -264,12 +269,12 @@ public class AdminView extends javax.swing.JFrame {
         jLabel4.setText("TOTAL SALES");
         jPanel9.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 20));
 
-        jTextField5.setBackground(new java.awt.Color(51, 51, 51));
-        jTextField5.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
-        jTextField5.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        jTextField5.setText("0");
-        jTextField5.setBorder(null);
-        jPanel9.add(jTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
+        totalSalesField.setBackground(new java.awt.Color(51, 51, 51));
+        totalSalesField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
+        totalSalesField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        totalSalesField.setText("0");
+        totalSalesField.setBorder(null);
+        jPanel9.add(totalSalesField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
 
         getContentPane().add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 510, 200, 120));
 
@@ -286,12 +291,12 @@ public class AdminView extends javax.swing.JFrame {
         jLabel8.setText("CURRENT SALES");
         jPanel11.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 20));
 
-        jTextField6.setBackground(new java.awt.Color(51, 51, 51));
-        jTextField6.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
-        jTextField6.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        jTextField6.setText("0");
-        jTextField6.setBorder(null);
-        jPanel11.add(jTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
+        currentSalesField.setBackground(new java.awt.Color(51, 51, 51));
+        currentSalesField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
+        currentSalesField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        currentSalesField.setText("0");
+        currentSalesField.setBorder(null);
+        jPanel11.add(currentSalesField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
 
         getContentPane().add(jPanel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 320, 200, 120));
 
@@ -308,12 +313,12 @@ public class AdminView extends javax.swing.JFrame {
         jLabel7.setText("LOW QTY ITEMS");
         jPanel13.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 20));
 
-        jTextField1.setBackground(new java.awt.Color(51, 51, 51));
-        jTextField1.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
-        jTextField1.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
-        jTextField1.setText("0");
-        jTextField1.setBorder(null);
-        jPanel13.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
+        lowQtyField.setBackground(new java.awt.Color(51, 51, 51));
+        lowQtyField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
+        lowQtyField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        lowQtyField.setText("0");
+        lowQtyField.setBorder(null);
+        jPanel13.add(lowQtyField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 180, 30));
 
         getContentPane().add(jPanel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 130, 200, 120));
 
@@ -355,6 +360,12 @@ public class AdminView extends javax.swing.JFrame {
             }
         });
         jScrollPane2.setViewportView(productTable);
+        if (productTable.getColumnModel().getColumnCount() > 0) {
+            productTable.getColumnModel().getColumn(0).setMinWidth(140);
+            productTable.getColumnModel().getColumn(0).setMaxWidth(160);
+            productTable.getColumnModel().getColumn(3).setMinWidth(80);
+            productTable.getColumnModel().getColumn(3).setMaxWidth(120);
+        }
 
         jPanel15.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 590, 420));
 
@@ -399,6 +410,10 @@ public class AdminView extends javax.swing.JFrame {
         
     }//GEN-LAST:event_productTableMouseClicked
 
+    private void activeSellFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_activeSellFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_activeSellFieldActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -435,9 +450,12 @@ public class AdminView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField activeSellField;
+    private javax.swing.JTextField currentSalesField;
     private javax.swing.JButton employeeBtn;
     private javax.swing.JButton employeeBtn1;
     private javax.swing.JButton inventoryBtn;
+    private javax.swing.JTextField itemSoldField;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -463,16 +481,13 @@ public class AdminView extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
+    private javax.swing.JTextField lowQtyField;
     private javax.swing.JComboBox<String> menuBox;
     private javax.swing.JButton posBtn;
     private javax.swing.JTable productTable;
+    private javax.swing.JTextField profitField;
     private javax.swing.JButton reportBtn;
+    private javax.swing.JTextField totalSalesField;
     // End of variables declaration//GEN-END:variables
 
     private DashboardController dashboardController;
@@ -493,5 +508,16 @@ public class AdminView extends javax.swing.JFrame {
             topSellingTable.addRow(row);
         }
     
+    }
+    
+    public void setActiveSellField(String activeSell){
+        activeSellField.setText(activeSell);
+    }
+    public void setTotalItemField(String totalItemSold){
+        itemSoldField.setText(totalItemSold);
+    }
+    
+    public void setProfitField(String profit){
+        profitField.setText(profit);
     }
 }

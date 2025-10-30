@@ -116,7 +116,7 @@ public class LoginView extends javax.swing.JFrame {
         jLabel4.setText("Username");
         jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 150, 250, 40));
 
-        signInBtn.setBackground(new java.awt.Color(255, 255, 255));
+        signInBtn.setBackground(new java.awt.Color(204, 204, 255));
         signInBtn.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
         signInBtn.setForeground(new java.awt.Color(0, 0, 0));
         signInBtn.setText("Sign in");
