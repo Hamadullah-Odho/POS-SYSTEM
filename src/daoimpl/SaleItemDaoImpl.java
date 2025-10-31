@@ -2,6 +2,7 @@ package daoimpl;
 
 import connection.DBConnection;
 import dao.ProductDao;
+import dao.SaleDao;
 import dao.SaleItemDao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,7 +18,39 @@ public class SaleItemDaoImpl implements SaleItemDao{
 
     @Override
     public List<SaleItem> getSaleItems() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        
+        String query = "SELECT * FROM sale_item;";
+        List<SaleItem> saleItems = new ArrayList<>();
+        SaleDao saleDao = new SaleDaoImpl();
+        ProductDao productDao = new ProductDaoImpl();
+        try(Connection con = DBConnection.getConnection()){
+            try(PreparedStatement ps = con.prepareStatement(query)){
+                try(ResultSet rs = ps.executeQuery()){
+                
+                    while(rs.next()){
+                       
+                        SaleItem s = new SaleItem();
+                        
+                        s.setId(rs.getInt("sale_item_id"));
+                        s.setSale(saleDao.getSaleById(rs.getInt("sale_id")));
+                        s.setProduct(productDao.getProductById(rs.getInt("product_id")));
+                        s.setQuantity(rs.getInt("quantity"));
+                        s.setPurchasePrice(rs.getDouble("purchase_price"));
+                        s.setsellPrice(rs.getDouble("sell_price"));
+                        s.setSubTotal(rs.getDouble("subtotal"));
+                        
+                        saleItems.add(s);
+                        
+                    }
+                }
+            }
+        
+        }
+        catch(SQLException e){
+          e.printStackTrace();
+        }
+        
+        return saleItems;
     }
 
     @Override

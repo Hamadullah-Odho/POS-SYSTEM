@@ -195,7 +195,7 @@ public class AdminView extends javax.swing.JFrame {
         jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 130, 200, 120));
 
         jLabel2.setFont(new java.awt.Font("Malgun Gothic", 1, 18)); // NOI18N
-        jLabel2.setText("PROFIT");
+        jLabel2.setText("DAILY PROFIT");
         jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 20));
 
         profitField.setBackground(new java.awt.Color(51, 51, 51));
@@ -217,7 +217,7 @@ public class AdminView extends javax.swing.JFrame {
         jPanel5.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 130, 200, 120));
 
         jLabel6.setFont(new java.awt.Font("Malgun Gothic", 1, 18)); // NOI18N
-        jLabel6.setText("ACTIVE SELL");
+        jLabel6.setText("DAILY SELL");
         jPanel5.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 20));
 
         activeSellField.setBackground(new java.awt.Color(51, 51, 51));
@@ -519,5 +519,15 @@ public class AdminView extends javax.swing.JFrame {
     
     public void setProfitField(String profit){
         profitField.setText(profit);
+    }
+    
+    public void setLowQuantityField(String items){
+        lowQtyField.setText(items);
+    }
+    public void setCurrentSaleField(String sales){
+        currentSalesField.setText(sales);
+    }
+    public void setTotalSaleField(String totalSales){
+        totalSalesField.setText(totalSales);
     }
 }

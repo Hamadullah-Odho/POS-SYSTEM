@@ -32,7 +32,7 @@ public class PosSystem {
         
         UIManager.put("Button.hoverBackground",new Color(153,51,255));
         UIManager.put("Button.PressedBackground",new Color(153,0,153));
-        new LoginView().setVisible(true);
+        new AdminView().setVisible(true);
         
 
         
