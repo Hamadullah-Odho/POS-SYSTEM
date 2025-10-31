@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Insets;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
+import view.AdminView;
 import view.LoginView;
 import view.PosView;
 
@@ -31,7 +32,7 @@ public class PosSystem {
         
         UIManager.put("Button.hoverBackground",new Color(153,51,255));
         UIManager.put("Button.PressedBackground",new Color(153,0,153));
-        new PosView().setVisible(true);
+        new AdminView().setVisible(true);
         
 
         

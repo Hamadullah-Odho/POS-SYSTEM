@@ -73,17 +73,17 @@ public class LoginView extends javax.swing.JFrame {
         jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Malgun Gothic", 1, 20)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(51, 51, 51));
         jLabel1.setText("Password");
         jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, 250, 40));
 
-        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Malgun Gothic", 1, 26)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(51, 51, 51));
         jLabel2.setText("Welcome Back");
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, 250, 40));
 
-        usernameField.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        usernameField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         usernameField.setForeground(new java.awt.Color(51, 255, 255));
         usernameField.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -92,12 +92,12 @@ public class LoginView extends javax.swing.JFrame {
         });
         jPanel2.add(usernameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 190, 390, 40));
 
-        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Malgun Gothic", 1, 26)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(51, 51, 51));
         jLabel3.setText("Sign in");
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 80, 250, 40));
+        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, 250, 40));
 
-        passwordField.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        passwordField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         passwordField.setForeground(new java.awt.Color(51, 255, 255));
         passwordField.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -111,12 +111,12 @@ public class LoginView extends javax.swing.JFrame {
         });
         jPanel2.add(passwordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 280, 390, 40));
 
-        jLabel4.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Malgun Gothic", 1, 20)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(51, 51, 51));
         jLabel4.setText("Username");
         jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 150, 250, 40));
 
-        signInBtn.setBackground(new java.awt.Color(255, 255, 255));
+        signInBtn.setBackground(new java.awt.Color(204, 204, 255));
         signInBtn.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
         signInBtn.setForeground(new java.awt.Color(0, 0, 0));
         signInBtn.setText("Sign in");
@@ -161,23 +161,7 @@ public class LoginView extends javax.swing.JFrame {
         
         String username = usernameField.getText();
         String password = passwordField.getText();
-        
-//        boolean success = loginController.login(username, password);
-//        
-//        if(success){
-//            User user = CurrentSession.getCurrentUser();
-//            if(user.getRole().equalsIgnoreCase("Admin")){
-//                new AdminView().setVisible(true);
-//                this.setVisible(false);
-//            }
-//            else{
-//                new PosView().setVisible(true);
-//                this.setVisible(false);
-//            }
-//        }
-//        else{
-//            JOptionPane.showMessageDialog(null, "Enter Correct Crenditials");
-//        }
+        loginController.login(username, password);
     }//GEN-LAST:event_signInBtnActionPerformed
 
     private void usernameFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_usernameFieldKeyTyped

@@ -1,5 +1,6 @@
 package view;
 
+import controller.DashboardController;
 import controller.LoginController;
 import controller.PosSystemController;
 import java.awt.event.KeyEvent;
@@ -23,6 +24,7 @@ public class PosView extends javax.swing.JFrame {
     public PosView() {
         initComponents();
         controller = new PosSystemController(this);
+        dashboardController = new DashboardController();
         //controller.loadAllProductsToTable();
     }
     
@@ -170,7 +172,7 @@ public class PosView extends javax.swing.JFrame {
         dashboardPanel.add(menuBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(1180, 0, 100, 50));
 
         jButton6.setBackground(new java.awt.Color(51, 51, 51));
-        jButton6.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        jButton6.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         jButton6.setForeground(new java.awt.Color(255, 255, 255));
         jButton6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/dashboard_16597209.png"))); // NOI18N
         jButton6.setText("Dashboard");
@@ -184,7 +186,7 @@ public class PosView extends javax.swing.JFrame {
         dashboardPanel.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 160, 50));
 
         getProductsBtn.setBackground(new java.awt.Color(51, 51, 51));
-        getProductsBtn.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        getProductsBtn.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         getProductsBtn.setForeground(new java.awt.Color(255, 255, 255));
         getProductsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/images/searchProductIcon.png"))); // NOI18N
         getProductsBtn.setText("Get Products");
@@ -199,7 +201,7 @@ public class PosView extends javax.swing.JFrame {
 
         getContentPane().add(dashboardPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 30, 1280, 50));
 
-        billList.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        billList.setFont(new java.awt.Font("Malgun Gothic", 0, 14)); // NOI18N
         billList.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -237,7 +239,7 @@ public class PosView extends javax.swing.JFrame {
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 390, 510));
 
-        productTable.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        productTable.setFont(new java.awt.Font("Malgun Gothic", 0, 14)); // NOI18N
         productTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -280,7 +282,7 @@ public class PosView extends javax.swing.JFrame {
 
         getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 160, 490, 550));
 
-        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Malgun Gothic", 1, 14)); // NOI18N
         jLabel3.setText("Name / Barcode");
         getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 90, 150, 30));
 
@@ -303,12 +305,12 @@ public class PosView extends javax.swing.JFrame {
         posSystemPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         productLabel8.setBackground(java.awt.Color.white);
-        productLabel8.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        productLabel8.setFont(new java.awt.Font("Malgun Gothic", 1, 12)); // NOI18N
         productLabel8.setForeground(java.awt.Color.white);
         productLabel8.setText(" Stock");
         posSystemPanel.add(productLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 30, 50, 20));
 
-        qtyField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        qtyField.setFont(new java.awt.Font("Malgun Gothic", 1, 13)); // NOI18N
         qtyField.setForeground(new java.awt.Color(255, 255, 255));
         qtyField.setText("1");
         qtyField.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -321,7 +323,7 @@ public class PosView extends javax.swing.JFrame {
         });
         posSystemPanel.add(qtyField, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 120, 50, 30));
 
-        barcodeField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        barcodeField.setFont(new java.awt.Font("Malgun Gothic", 1, 13)); // NOI18N
         barcodeField.setForeground(new java.awt.Color(255, 255, 255));
         barcodeField.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -337,19 +339,19 @@ public class PosView extends javax.swing.JFrame {
         posSystemPanel.add(barcodeField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
 
         productLabel10.setBackground(java.awt.Color.white);
-        productLabel10.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        productLabel10.setFont(new java.awt.Font("Malgun Gothic", 1, 12)); // NOI18N
         productLabel10.setForeground(java.awt.Color.white);
         productLabel10.setText(" Products");
         posSystemPanel.add(productLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 30, 70, 20));
 
         productLabel5.setBackground(java.awt.Color.white);
-        productLabel5.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        productLabel5.setFont(new java.awt.Font("Malgun Gothic", 1, 12)); // NOI18N
         productLabel5.setForeground(java.awt.Color.white);
         productLabel5.setText(" Price");
         posSystemPanel.add(productLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 70, 20));
 
         sellField.setEditable(false);
-        sellField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        sellField.setFont(new java.awt.Font("Malgun Gothic", 1, 13)); // NOI18N
         sellField.setForeground(new java.awt.Color(255, 255, 255));
         sellField.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -367,23 +369,23 @@ public class PosView extends javax.swing.JFrame {
         posSystemPanel.add(sellField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, 100, 30));
 
         productLabel11.setBackground(java.awt.Color.white);
-        productLabel11.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        productLabel11.setFont(new java.awt.Font("Malgun Gothic", 1, 12)); // NOI18N
         productLabel11.setForeground(java.awt.Color.white);
         productLabel11.setText(" Total Amount");
         posSystemPanel.add(productLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 100, 20));
 
         totalField.setEditable(false);
-        totalField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        totalField.setFont(new java.awt.Font("Malgun Gothic", 1, 13)); // NOI18N
         totalField.setForeground(new java.awt.Color(255, 255, 255));
         posSystemPanel.add(totalField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 120, 100, 30));
 
         productLabel12.setBackground(java.awt.Color.white);
-        productLabel12.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        productLabel12.setFont(new java.awt.Font("Malgun Gothic", 1, 12)); // NOI18N
         productLabel12.setForeground(java.awt.Color.white);
         productLabel12.setText(" Qty");
         posSystemPanel.add(productLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 100, 40, 20));
 
-        productBox.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        productBox.setFont(new java.awt.Font("Malgun Gothic", 1, 13)); // NOI18N
         productBox.setForeground(new java.awt.Color(255, 255, 255));
         productBox.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -393,12 +395,12 @@ public class PosView extends javax.swing.JFrame {
         posSystemPanel.add(productBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 50, 130, 30));
 
         productLabel7.setBackground(java.awt.Color.white);
-        productLabel7.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        productLabel7.setFont(new java.awt.Font("Malgun Gothic", 1, 12)); // NOI18N
         productLabel7.setForeground(java.awt.Color.white);
         productLabel7.setText(" Payment Type");
-        posSystemPanel.add(productLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 130, 20));
+        posSystemPanel.add(productLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 110, 20));
 
-        addBtn.setFont(new java.awt.Font("Tahoma", 0, 15)); // NOI18N
+        addBtn.setFont(new java.awt.Font("Malgun Gothic", 1, 14)); // NOI18N
         addBtn.setText("Add");
         addBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -407,27 +409,27 @@ public class PosView extends javax.swing.JFrame {
         });
         posSystemPanel.add(addBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 120, 60, 30));
 
-        completebtn.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        completebtn.setFont(new java.awt.Font("Malgun Gothic", 1, 14)); // NOI18N
         completebtn.setText("Generate Receipt");
         completebtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 completebtnActionPerformed(evt);
             }
         });
-        posSystemPanel.add(completebtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 200, 150, 30));
+        posSystemPanel.add(completebtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 200, 160, 30));
 
         productLabel13.setBackground(java.awt.Color.white);
-        productLabel13.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        productLabel13.setFont(new java.awt.Font("Malgun Gothic", 1, 12)); // NOI18N
         productLabel13.setForeground(java.awt.Color.white);
         productLabel13.setText(" Barcode");
         posSystemPanel.add(productLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 70, 20));
 
         stockField.setEditable(false);
-        stockField.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        stockField.setFont(new java.awt.Font("Malgun Gothic", 1, 13)); // NOI18N
         stockField.setForeground(new java.awt.Color(255, 255, 255));
         posSystemPanel.add(stockField, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 50, 70, 30));
 
-        paymentBox.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        paymentBox.setFont(new java.awt.Font("Malgun Gothic", 1, 13)); // NOI18N
         paymentBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Cheque", "Credit Card", "Online Transfer", "N/A" }));
         posSystemPanel.add(paymentBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 130, 30));
 
@@ -439,7 +441,7 @@ public class PosView extends javax.swing.JFrame {
 
         totalQtyField.setEditable(false);
         totalQtyField.setBackground(new java.awt.Color(102, 102, 102));
-        totalQtyField.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        totalQtyField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         totalQtyField.setForeground(new java.awt.Color(255, 255, 255));
         totalQtyField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         totalQtyField.setText("0");
@@ -448,7 +450,7 @@ public class PosView extends javax.swing.JFrame {
 
         discountField.setEditable(false);
         discountField.setBackground(new java.awt.Color(102, 102, 102));
-        discountField.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        discountField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         discountField.setForeground(new java.awt.Color(255, 255, 255));
         discountField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         discountField.setText("0");
@@ -456,31 +458,31 @@ public class PosView extends javax.swing.JFrame {
         billSystemPanel.add(discountField, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 120, 190, 30));
 
         productLabel9.setBackground(java.awt.Color.white);
-        productLabel9.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        productLabel9.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         productLabel9.setForeground(java.awt.Color.white);
         productLabel9.setText("Total Items");
         billSystemPanel.add(productLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, -1, 30));
 
         productLabel14.setBackground(java.awt.Color.white);
-        productLabel14.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        productLabel14.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         productLabel14.setForeground(java.awt.Color.white);
         productLabel14.setText("Total Qty ");
         billSystemPanel.add(productLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, -1, 30));
 
         productLabel15.setBackground(java.awt.Color.white);
-        productLabel15.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        productLabel15.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         productLabel15.setForeground(java.awt.Color.white);
         productLabel15.setText("Discount ");
         billSystemPanel.add(productLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, -1, 30));
 
         productLabel16.setBackground(java.awt.Color.white);
-        productLabel16.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        productLabel16.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         productLabel16.setForeground(java.awt.Color.white);
         productLabel16.setText("Total Amount");
         billSystemPanel.add(productLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, -1, 30));
 
         itemField.setBackground(new java.awt.Color(102, 102, 102));
-        itemField.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        itemField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         itemField.setForeground(new java.awt.Color(255, 255, 255));
         itemField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         itemField.setText("0");
@@ -488,7 +490,7 @@ public class PosView extends javax.swing.JFrame {
         billSystemPanel.add(itemField, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 40, 190, 30));
 
         billField.setBackground(new java.awt.Color(102, 102, 102));
-        billField.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        billField.setFont(new java.awt.Font("Malgun Gothic", 1, 16)); // NOI18N
         billField.setForeground(new java.awt.Color(255, 255, 255));
         billField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         billField.setText("0");
@@ -497,7 +499,7 @@ public class PosView extends javax.swing.JFrame {
 
         getContentPane().add(billSystemPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 450, 360, 260));
 
-        removeBtn.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        removeBtn.setFont(new java.awt.Font("Malgun Gothic", 1, 14)); // NOI18N
         removeBtn.setText("Remove");
         removeBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -524,7 +526,7 @@ public class PosView extends javax.swing.JFrame {
     }//GEN-LAST:event_getProductsBtnActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        controller.dashboard(this);
+        dashboardController.dashboard(this);
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void searchProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchProductActionPerformed
@@ -581,6 +583,7 @@ public class PosView extends javax.swing.JFrame {
             controller.addProductToBill(row);
             controller.clearFields();
             controller.BillSystemDetails((DefaultTableModel) billList.getModel());
+            barcodeField.requestFocusInWindow();
         }
         
     }//GEN-LAST:event_addBtnActionPerformed
@@ -764,7 +767,8 @@ public class PosView extends javax.swing.JFrame {
     private javax.swing.JTextField totalQtyField;
     // End of variables declaration//GEN-END:variables
     private javax.swing.Timer searchTimer;
-    PosSystemController controller;
+    private PosSystemController controller;
+    private DashboardController dashboardController;
     public void setBarcodeField(String txt) {
         this.barcodeField.setText(txt);
     }

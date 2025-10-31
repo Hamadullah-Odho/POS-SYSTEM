@@ -40,16 +40,6 @@ public class PosSystemController {
         saleItemDao = new SaleItemDaoImpl();
     }
     
-    public void dashboard(JFrame frame){
-    
-        if(CurrentSession.getCurrentUser().getRole().equalsIgnoreCase("Admin")){
-            new AdminView().setVisible(true);
-            frame.setVisible(false);
-        }
-        else{
-            return;
-        }
-    }
     
     // not used 
     public void loadAllProductsToTable(){
